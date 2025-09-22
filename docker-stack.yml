@@ -1,0 +1,22 @@
+#docker stack deploy -c docker-stack.yml demo
+
+version: "3.9"
+
+services:
+  gateway:
+    image: demo-gateway:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      - service-user
+      - service-order
+
+  service-user:
+    image: demo-user:latest
+    ports:
+      - "8081:8081"
+
+  service-order:
+    image: demo-order:latest
+    ports:
+      - "8082:8082"
